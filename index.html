@@ -190,9 +190,10 @@ body.viewing .intro,body.viewing .toolbar,body.viewing main{display:none}
 /* Sold record */
 .soldintro{padding-top:24px}
 .soldintro p{margin:0 0 14px;color:var(--muted)}
-.seg [data-v="sold"]{color:var(--orange)}
-.seg [data-v="sold"][aria-selected="true"]{background:var(--orange);color:#fff}
-.seg [data-v="sold"][aria-selected="true"] .n{color:#fff}
+.soldbtn{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--orange);color:var(--orange);font:700 13px var(--body);padding:10px 16px;border-radius:10px;cursor:pointer}
+.soldbtn .n{font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.soldbtn:hover{background:#FDF1E8}
+.soldbtn[aria-pressed="true"]{background:var(--orange);color:#fff}
 .soldtop h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--navy);margin:0;letter-spacing:-.01em}
 .soldtop p{margin:8px 0 0;color:var(--muted);max-width:52ch}
 .soldstats{display:flex;gap:12px;flex-wrap:wrap}
@@ -228,6 +229,7 @@ footer .small{color:#8E9AB0;font-size:13px;margin-top:10px}
   .seg{width:100%;overflow-x:auto}
   .seg button{flex:1 0 auto;justify-content:center;padding:7px 7px;gap:4px}
   .toolbar select{width:100%}
+  .soldbtn{width:100%;justify-content:center}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .body{padding:10px 10px 12px}
   .player{font-size:15px}
@@ -266,6 +268,7 @@ footer .small{color:#8E9AB0;font-size:13px;margin-top:10px}
 
 <div class="toolbar" role="region" aria-label="Filter cards"><div class="wrap">
   <div class="seg" id="tabs" role="tablist" aria-label="Card type"></div>
+  <button class="soldbtn" id="soldtab" aria-pressed="false">Sold <span class="n" id="soldn"></span></button>
   <div class="seg" id="sports" aria-label="Sport"></div>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search player, set or parallel" aria-label="Search cards"></label>
   <select id="sort" aria-label="Sort cards">
@@ -379,16 +382,17 @@ const VIEWS = [
   {k:"all", label:"All", test:()=>true},
   {k:"graded", label:"Graded", test:c=>!!c.grade},
   {k:"one", label:"1/1s", test:c=>c.serial==="1/1"},
-  {k:"raw", label:"Raw", test:c=>!c.grade},
-  {k:"sold", label:"Sold", test:()=>true}
+  {k:"raw", label:"Raw", test:c=>!c.grade}
 ];
 const sports = ["All", ...["NFL","NBA","WNBA","MLB","NHL","Soccer","Pokémon"].filter(s => CARDS.some(c => c.sport === s) || SOLD.some(c => c.sport === s))];
 function drawControls(){
   const base = CARDS.filter(c => state.sport==="All" || c.sport===state.sport);
   const soldBase = SOLD.filter(c => state.sport==="All" || c.sport===state.sport);
-  $("#tabs").innerHTML = VIEWS.map(v => `<button role="tab" data-v="${v.k}" aria-selected="${state.view===v.k}">${v.label}<span class="n">${v.k==="sold" ? soldBase.length : base.filter(v.test).length}</span></button>`).join("");
+  $("#tabs").innerHTML = VIEWS.map(v => `<button role="tab" data-v="${v.k}" aria-selected="${state.view===v.k}">${v.label}<span class="n">${base.filter(v.test).length}</span></button>`).join("");
+  $("#soldn").textContent = soldBase.length; $("#soldtab").setAttribute("aria-pressed", state.view==="sold");
   $("#sports").innerHTML = sports.map(s => `<button data-s="${s}" aria-pressed="${state.sport===s}">${s==="All"?"All sports":s}</button>`).join("");
 }
+$("#soldtab").addEventListener("click", () => { state.view = state.view==="sold" ? "all" : "sold"; history.replaceState(null,"",state.view==="sold"?"#sold":location.pathname+location.search); render(); });
 $("#tabs").addEventListener("click", e => { const b=e.target.closest("[data-v]"); if(!b) return; state.view=b.dataset.v; history.replaceState(null,"",state.view==="sold"?"#sold":location.pathname+location.search); render(); });
 $("#sports").addEventListener("click", e => { const b=e.target.closest("[data-s]"); if(!b) return; state.sport=b.dataset.s; render(); });
 $("#q").addEventListener("input", e => { state.q = e.target.value.toLowerCase(); render(); });
