@@ -183,6 +183,18 @@ body.viewing .intro,body.viewing .toolbar,body.viewing main{display:none}
 .opt.ig svg,.opt.ig small{color:#fff}
 .opt.ig:hover{background:#F08C45}
 .msgpreview{margin:14px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:4px;margin:0 0 14px}
+.mode button{border:0;background:transparent;border-radius:8px;padding:9px 8px;font:700 14px var(--body);color:var(--muted);cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.offer{display:block;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--navy)}
+.offer[hidden]{display:none}
+.amt{display:flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid var(--line-2);border-radius:11px;padding:0 14px;background:var(--panel)}
+.amt:focus-within{border-color:var(--orange)}
+.amt span{font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy)}
+.amt input{flex:1;min-width:0;border:0;outline:0;font:800 22px var(--display);color:var(--navy);padding:11px 0;background:transparent}
+.amt input::-webkit-outer-spin-button,.amt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.amt input{-moz-appearance:textfield;appearance:textfield}
+.offerhint{display:block;margin-top:6px;font-weight:500;color:var(--muted)}
+.needamt{color:#B42318}
 .copynote{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--steel)}
 .copynote:empty{display:none}
 
@@ -454,34 +466,63 @@ document.addEventListener("click", async e => {
   }
   const b = e.target.closest("[data-copy]"); if (!b) return;
   const c = CARDS.find(x => x.id === b.dataset.copy);
-  const msg = `Hi! Is your ${c.year} ${c.player} ${c.set.replace(/\s+/g," ")}${c.grade?" "+c.grade:""} (${c.id}) still available?`;
-  openBuy(c, msg);
+  openBuy(c);
 });
 
-/* "I want this card" pop-up: pick Instagram, text or email. Text and email open with the message filled in;
-   Instagram can't pre-fill a DM, so the message is copied for the buyer to paste. */
-function openBuy(c, msg){
-  const num = SHOP.phone.replace(/[^0-9+]/g,""), enc = encodeURIComponent(msg);
-  const subject = encodeURIComponent(`Interested in ${c.year} ${c.player} (${c.id})`);
+/* "I want this card" pop-up: ask about the card, or make an offer, then pick Instagram or email.
+   Email opens with the message filled in; Instagram can't pre-fill a DM, so the message is copied for the buyer to paste. */
+const BUY = {};
+function buyMsg(){
+  const c = BUY.c, name = `${c.year} ${c.player} ${c.set.replace(/\s+/g," ")}${c.grade?" "+c.grade:""} (${c.id})`;
+  const amt = Math.round(parseFloat($("#offeramt").value) || 0);
+  if (BUY.mode === "offer") return amt > 0 ? `Hi! I'd like to offer ${money(amt)} for your ${name}. Let me know if that works for you.` : "";
+  return `Hi! Is your ${name} still available?`;
+}
+function syncBuy(){
+  const msg = buyMsg(), c = BUY.c, enc = encodeURIComponent(msg);
+  const subject = encodeURIComponent(`${BUY.mode==="offer"?"Offer on":"Interested in"} ${c.year} ${c.player} (${c.id})`);
+  $("#buy").dataset.msg = msg;
+  const m = $("#buy [data-mail]"); if (m) m.href = `mailto:${SHOP.email}?subject=${subject}&body=${enc}`;
+  const s = $("#buy [data-sms]"); if (s) s.href = `sms:${SHOP.phone.replace(/[^0-9+]/g,"")}?&body=${enc}`;
+  $("#buy .msgpreview").textContent = msg ? `Your message: “${msg}”` : "Type your offer above to see your message.";
+  $("#offerbox").hidden = BUY.mode !== "offer";
+  $("#buy .mode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === BUY.mode));
+  $("#buy .copynote").textContent = ""; $("#buy .copynote").classList.remove("needamt");
+}
+function openBuy(c){
+  BUY.c = c; BUY.mode = "ask";
   $("#buy").innerHTML = `
     <div class="buybox2" role="dialog" aria-modal="true" aria-labelledby="buyttl">
       <button class="x" data-close aria-label="Close">×</button>
       <h2 id="buyttl">How would you like to reach us?</h2>
       <p class="sub">${esc(c.year+" "+c.player+" "+c.set)}${c.ask?` · ${money(c.ask)}`:""}</p>
+      <div class="mode"><button type="button" data-mode="ask">Ask about it</button><button type="button" data-mode="offer">Make an offer</button></div>
+      <label class="offer" id="offerbox" hidden>Your offer
+        <span class="amt"><span>$</span><input id="offeramt" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></span>
+        <span class="offerhint">Send your best offer. We reply to every one.</span>
+      </label>
       <div class="opts">
         ${SHOP.instagram?`<a class="opt ig" href="https://ig.me/m/${handle.slice(1)}" target="_blank" rel="noopener" data-copymsg>${ICON.ig}<span><b>Instagram DM</b><small>Copies your message so you can paste it in the chat.</small></span></a>`:""}
-        ${SHOP.phone?`<a class="opt" href="sms:${num}?&body=${enc}">${ICON.phone}<span><b>Text ${esc(SHOP.phone)}</b><small>Opens your messages with the note filled in.</small></span></a>`:""}
-        ${SHOP.email?`<a class="opt" href="mailto:${SHOP.email}?subject=${subject}&body=${enc}">${ICON.mail}<span><b>Email us</b><small>Opens your email with the note filled in.</small></span></a>`:""}
+        ${SHOP.phone?`<a class="opt" data-sms href="#">${ICON.phone}<span><b>Text ${esc(SHOP.phone)}</b><small>Opens your messages with the note filled in.</small></span></a>`:""}
+        ${SHOP.email?`<a class="opt" data-mail href="#">${ICON.mail}<span><b>Email us</b><small>Opens your email with the note filled in.</small></span></a>`:""}
       </div>
-      <p class="msgpreview">Your message: “${esc(msg)}”</p>
+      <p class="msgpreview"></p>
       <p class="copynote" aria-live="polite"></p>
     </div>`;
-  $("#buy").classList.add("show"); $("#buy").dataset.msg = msg;
+  $("#buy").classList.add("show"); syncBuy();
   $("#buy .opt").focus();
 }
 function closeBuy(){ $("#buy").classList.remove("show"); }
+$("#buy").addEventListener("input", e => { if (e.target.id === "offeramt") syncBuy(); });
 $("#buy").addEventListener("click", async e => {
   if (e.target === $("#buy") || e.target.closest("[data-close]")) return closeBuy();
+  const md = e.target.closest("[data-mode]");
+  if (md) { BUY.mode = md.dataset.mode; syncBuy(); if (BUY.mode==="offer") $("#offeramt").focus(); return; }
+  const opt = e.target.closest(".opt");
+  if (opt && !$("#buy").dataset.msg) {
+    e.preventDefault(); $("#offeramt").focus();
+    const n = $("#buy .copynote"); n.textContent = "Enter your offer amount first."; n.classList.add("needamt"); return;
+  }
   if (e.target.closest("[data-copymsg]")) {
     try { await navigator.clipboard.writeText($("#buy").dataset.msg); $("#buy .copynote").textContent = "Message copied. Paste it into your Instagram DM."; } catch {}
   }
