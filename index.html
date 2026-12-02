@@ -45,9 +45,9 @@ a{color:inherit}.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
 .hero p.lede{color:#C9D2E0;font-size:18px;max-width:30em;margin:0 0 28px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .fan{position:relative;height:440px}
-.fan .f{position:absolute;width:52%;aspect-ratio:3/4;overflow:hidden;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);top:30px;background:#111}
-.fan .f img{width:100%;height:100%;object-fit:cover;transform:scale(1.4);display:block}
-.fan .f:nth-child(1){left:2%;transform:rotate(-8deg)}.fan .f:nth-child(2){left:24%;top:0;z-index:2}.fan .f:nth-child(3){left:46%;transform:rotate(8deg)}
+.fan .f{position:absolute;width:46%;aspect-ratio:.62;overflow:hidden;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);top:30px;background:#111}
+.fan .f img{width:100%;height:100%;object-fit:cover;display:block}.fan .f img.z{transform:scale(1.4)}
+.fan .f:nth-child(1){left:4%;transform:rotate(-8deg)}.fan .f:nth-child(2){left:27%;top:0;z-index:2}.fan .f:nth-child(3){left:50%;transform:rotate(8deg)}
 /* stats */
 .stats{background:var(--panel);border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-top:24px;padding-bottom:24px}
@@ -92,7 +92,7 @@ footer{background:#0D1626;color:#93A0B5;font-size:14px}footer .wrap{display:flex
 footer a{color:#C9D2E0;text-decoration:none;font-weight:600;margin-left:18px}footer a:hover{color:#fff}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;padding-top:36px;padding-bottom:48px}
-  .fan{height:300px;max-width:360px;margin:0 auto;width:100%}.fan .f{width:50%;top:20px}
+  .fan{height:300px;max-width:360px;margin:0 auto;width:100%}.fan .f{width:44%;top:20px}
   .stat.r{grid-column:1/-1}
   .grid{grid-template-columns:repeat(2,1fr);gap:12px}.soldgrid{grid-template-columns:repeat(3,1fr)}
   .cols{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}
@@ -117,7 +117,7 @@ footer a{color:#C9D2E0;text-decoration:none;font-weight:600;margin-left:18px}foo
     <p class="lede">KU Sports Cards is a hand-picked shop of 73 sports cards, from PSA and BGS slabs to one of ones. Every card is in hand with real photos of the front and back.</p>
     <div class="ctas"><a class="btn pri" href="shop.html">Shop 73 cards →</a><a class="btn sec" href="shop.html?view=sold">See 88 cards sold</a></div>
   </div>
-  <div class="fan" aria-hidden="true"><div class="f"><img src="photos/C078-front.jpg" alt="" width="600" height="800"></div><div class="f"><img src="photos/C115-front.jpg" alt="" width="600" height="800"></div><div class="f"><img src="photos/C050-front.jpg" alt="" width="600" height="800"></div></div>
+  <div class="fan" aria-hidden="true"><div class="f"><img src="photos/hero-C078.jpg" alt="" width="560" height="903"></div><div class="f"><img src="photos/hero-C115.jpg" alt="" width="560" height="903"></div><div class="f"><img src="photos/hero-C050.jpg" alt="" width="560" height="903"></div></div>
 </div></section>
 
 <div class="stats"><div class="wrap">
