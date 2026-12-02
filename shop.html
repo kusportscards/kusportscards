@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | KU Sports Cards</title>
+<meta name="description" content="Shop 73 sports cards from KU Sports Cards: graded slabs, numbered parallels and 1/1s from Mahomes, Brady, Jordan, Burrow and more. Message us on Instagram, text or email to buy.">
+<link rel="canonical" href="https://kusportscards.com/shop.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KU Sports Cards">
+<meta property="og:description" content="Shop 73 sports cards from KU Sports Cards: graded slabs, numbered parallels and 1/1s from Mahomes, Brady, Jordan, Burrow and more. Message us on Instagram, text or email to buy.">
+<meta property="og:image" content="https://kusportscards.com/logo.png">
+<meta property="og:url" content="https://kusportscards.com/shop.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a quiet, product-first storefront. White nav, short intro, sticky toolbar, then a clean grid where the card photo leads. Navy carries the brand; orange is used only for the action and the 1/1 mark. */
+:root{
+  --bg:#F6F7F9; --panel:#FFFFFF; --navy:#142034; --navy-2:#24324D;
+  --orange:#E97E33; --orange-soft:#FDF1E7; --steel:#3B6C93;
+  --text:#1C2433; --muted:#667085; --line:#E4E7EC; --line-2:#D0D5DD;
+  --display:'Montserrat','Arial Black',sans-serif;
+  --body:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+
+/* Nav */
+.nav{background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:128px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.brand{display:block;line-height:0}
+.brand img{height:104px;width:auto}
+.contact{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.contact a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--text);padding:9px 12px;border-radius:8px}
+.contact a:hover{background:var(--bg)}
+.contact a.ig{background:var(--navy);color:#fff;padding:9px 14px}
+.contact a.ig:hover{background:var(--navy-2)}
+.contact svg{width:16px;height:16px;flex:none}
+
+/* Intro */
+.intro{background:var(--panel);border-bottom:1px solid var(--line)}
+.intro .wrap{padding-top:44px;padding-bottom:40px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px 48px;align-items:center}
+.intro h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;color:var(--navy);margin:0;text-wrap:balance;max-width:20ch}
+.intro p{margin:14px 0 0;color:var(--muted);font-size:17px;max-width:56ch}
+.stats{display:flex;gap:32px;margin-top:26px}
+.buybox{background:var(--navy);color:#fff;border-radius:14px;padding:22px;min-width:340px;box-shadow:0 18px 40px -20px rgba(20,32,52,.6)}
+.buybox h2{font-family:var(--display);font-weight:800;font-size:20px;margin:0}
+.buybox>p{margin:4px 0 16px;color:#B9C4D6;font-size:14px}
+.buylinks{display:flex;flex-direction:column;gap:10px}
+.buylinks a{display:flex;align-items:center;gap:12px;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:12px 14px;color:#fff}
+.buylinks a:hover{background:rgba(255,255,255,.14)}
+.buylinks a.primary{background:var(--orange);border-color:var(--orange)}
+.buylinks a.primary:hover{background:#F08C45}
+.buylinks svg{width:22px;height:22px;flex:none}
+.buylinks small{display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.buylinks b{display:block;font-size:16px;font-weight:700;word-break:break-all}
+.mbar{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:8px;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;background:var(--navy);padding:8px;border-radius:14px;box-shadow:0 12px 30px -8px rgba(20,32,52,.45)}
+.mbar a{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:10px 16px;border-radius:9px;background:rgba(255,255,255,.08);white-space:nowrap}
+.mbar a:hover{background:rgba(255,255,255,.16)}
+.mbar a.primary{background:var(--orange)}
+.mbar a.primary:hover{background:#F08C45}
+.mbar svg{width:18px;height:18px;flex:none}
+.mbar span.v{font-weight:500;opacity:.85}
+body{padding-bottom:84px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);z-index:30;background:#fff;color:var(--text);border:1px solid var(--line-2);border-radius:12px;box-shadow:0 18px 40px -12px rgba(20,32,52,.45);padding:14px 16px;width:min(420px,calc(100vw - 24px));display:none}
+.toast.show{display:block}
+.toast b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.toast .val{font-size:18px;font-weight:700;color:var(--navy);word-break:break-all}
+.toast p{margin:6px 0 10px;font-size:13.5px;color:var(--muted)}
+.toast .acts{display:flex;gap:8px;flex-wrap:wrap}
+.toast .acts a,.toast .acts button{border:1px solid var(--line-2);background:var(--panel);color:var(--text);font-weight:700;font-size:13px;padding:8px 12px;border-radius:8px;cursor:pointer;text-decoration:none}
+.toast .acts .go{background:var(--navy);border-color:var(--navy);color:#fff}
+.toast .x{position:absolute;right:8px;top:6px;border:0;background:transparent;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:28px;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:13px;color:var(--muted);font-weight:500}
+
+/* Toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(246,247,249,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.toolbar .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.seg{display:inline-flex;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:13px;padding:7px 10px;border-radius:7px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.seg button:hover{color:var(--text)}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.seg .n{font-size:11px;opacity:.7;font-variant-numeric:tabular-nums}
+.search{flex:1;min-width:170px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line-2);color:var(--text);font:500 14px var(--body);padding:10px 12px 10px 36px;border-radius:10px}
+.search svg{position:absolute;left:12px;top:50%;width:16px;height:16px;transform:translateY(-50%);color:var(--muted)}
+.toolbar select{background:var(--panel);border:1px solid var(--line-2);color:var(--text);font:600 13px var(--body);padding:10px 12px;border-radius:10px}
+.resultbar{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 0;color:var(--muted);font-size:13px}
+.resultbar b{color:var(--text)}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;padding:14px 0 72px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease,transform .2s ease}
+.card:hover{box-shadow:0 12px 28px -12px rgba(20,32,52,.25);transform:translateY(-2px)}
+.media{position:relative;aspect-ratio:3/4;background:#1A2740;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#18243B,#24324D)}
+.media.empty .mark{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;color:#fff;letter-spacing:-.02em}
+.media.empty .mark.one{color:#fff}
+.media.empty .cap{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9AA8BF}
+.badges{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;font-weight:700;letter-spacing:.03em;padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.95);color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.badge.one{background:rgba(255,255,255,.95);color:var(--navy)}
+.flip{position:absolute;right:10px;bottom:10px;border:0;background:rgba(20,32,52,.82);color:#fff;font-size:12px;font-weight:600;padding:6px 10px;border-radius:999px;cursor:pointer}
+.flip:hover{background:var(--navy)}
+.body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
+.meta{font-size:12px;font-weight:500;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.player{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.25;color:var(--navy);margin:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:10px}
+.price{font-weight:700;font-size:19px;color:var(--text);font-variant-numeric:tabular-nums}
+.price.ask{font-size:14px;color:var(--steel)}
+.id{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.buy{margin-top:12px;border:1px solid var(--navy);background:var(--navy);color:#fff;font-weight:700;font-size:14px;padding:11px 12px;border-radius:9px;cursor:pointer;width:100%}
+.buy:hover{background:var(--navy-2)}
+.copied{font-size:12.5px;color:var(--steel);font-weight:600;margin:8px 0 0}
+.copied:empty{display:none}
+.empty-state{grid-column:1/-1;text-align:center;color:var(--muted);padding:64px 0}
+
+/* Single-card page */
+.mlink,.media.empty{display:block;color:inherit;text-decoration:none;width:100%;height:100%}
+.media.empty{display:flex}
+.player a{text-decoration:none;color:inherit}
+.player a:hover{text-decoration:underline}
+.card{cursor:default}
+.detail{display:none;padding:24px 24px 96px}
+body.viewing .detail{display:block}
+body.viewing .intro,body.viewing .toolbar,body.viewing main{display:none}
+.back{display:inline-block;margin-bottom:18px;font-weight:700;color:var(--steel);text-decoration:none}
+.back:hover{text-decoration:underline}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:start}
+.dphoto{background:#1A2740;border-radius:14px;overflow:hidden;aspect-ratio:3/4;width:100%;max-width:calc(62vh * .75);margin:0 auto}
+.dphoto img{width:100%;height:100%;object-fit:contain;display:block}
+.dphoto.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#18243B,#24324D)}
+.dphoto .mark{font-family:var(--display);font-weight:800;font-size:96px;color:#fff}
+.dphoto .mark.one{color:#fff}
+.dphoto .cap{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9AA8BF}
+.thumbs{display:flex;gap:10px;margin-top:12px;justify-content:center}
+.thumbs button{width:76px;aspect-ratio:3/4;border:2px solid var(--line);border-radius:8px;overflow:hidden;padding:0;cursor:pointer;background:#1A2740}
+.thumbs button[aria-pressed="true"]{border-color:var(--orange)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dinfo{position:sticky;top:24px}
+.dmeta{margin:0;color:var(--muted);font-weight:600;font-size:15px}
+.dinfo h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,4vw,44px);line-height:1.08;color:var(--navy);margin:6px 0 12px;letter-spacing:-.02em;text-wrap:balance}
+.dtags{display:flex;gap:8px}
+.dtags .badge{font-size:13px;padding:6px 10px;background:var(--bg);border:1px solid var(--line-2);box-shadow:none}
+.dtags .badge.one{background:var(--bg);border-color:var(--line-2);color:var(--navy)}
+.dprice{font-size:34px;font-weight:800;color:var(--text);margin:18px 0 6px;font-variant-numeric:tabular-nums}
+.specs{margin:14px 0 20px;border-top:1px solid var(--line)}
+.spec{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--muted);font-weight:600;font-size:14px}
+.spec dd{margin:0;font-weight:600;font-size:15px}
+.cert{display:block}
+.cert+.cert{margin-top:4px}
+.cert a{font-weight:600;font-size:13px;color:var(--steel);margin-left:6px;white-space:nowrap}
+.buy.big{font-size:16px;padding:14px 16px}
+.dhelp{color:var(--muted);font-size:14px;margin:16px 0 10px}
+.dcontact{display:flex;gap:8px;flex-wrap:wrap}
+.dcontact a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--text);padding:9px 12px;border:1px solid var(--line-2);border-radius:9px;background:var(--panel)}
+.dcontact a.ig{background:var(--navy);color:#fff;border-color:var(--navy)}
+.dcontact svg{width:16px;height:16px}
+
+/* "I want this card" pop-up */
+.buywrap{position:fixed;inset:0;z-index:40;background:rgba(10,16,28,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.buywrap.show{display:flex}
+.buybox2{position:relative;background:var(--panel);border-radius:16px;max-width:440px;width:100%;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.buybox2 h2{font-family:var(--display);font-weight:800;font-size:20px;color:var(--navy);margin:0 28px 4px 0}
+.buybox2 .sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+.buybox2 .x{position:absolute;right:12px;top:10px;border:0;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);border:1px solid var(--line-2);border-radius:12px;padding:13px 14px}
+.opt:hover{border-color:var(--navy);background:var(--bg)}
+.opt svg{width:22px;height:22px;flex:none;color:var(--navy)}
+.opt b{display:block;font-size:15px}
+.opt small{display:block;color:var(--muted);font-size:12.5px}
+.opt.ig{background:var(--orange);border-color:var(--orange);color:#fff}
+.opt.ig svg,.opt.ig small{color:#fff}
+.opt.ig:hover{background:#F08C45}
+.msgpreview{margin:14px 0 0;font-size:13px;color:var(--muted);font-style:italic}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:4px;margin:0 0 14px}
+.mode button{border:0;background:transparent;border-radius:8px;padding:9px 8px;font:700 14px var(--body);color:var(--muted);cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.offer{display:block;margin:0 0 14px;font-size:13px;font-weight:700;color:var(--navy)}
+.offer[hidden]{display:none}
+.amt{display:flex;align-items:center;gap:6px;margin-top:6px;border:1.5px solid var(--line-2);border-radius:11px;padding:0 14px;background:var(--panel)}
+.amt:focus-within{border-color:var(--orange)}
+.amt span{font-family:var(--display);font-weight:800;font-size:22px;color:var(--navy)}
+.amt input{flex:1;min-width:0;border:0;outline:0;font:800 22px var(--display);color:var(--navy);padding:11px 0;background:transparent}
+.amt input::-webkit-outer-spin-button,.amt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}.amt input{-moz-appearance:textfield;appearance:textfield}
+.offerhint{display:block;margin-top:6px;font-weight:500;color:var(--muted)}
+.needamt{color:#B42318}
+.copynote{margin:6px 0 0;font-size:13px;font-weight:600;color:var(--steel)}
+.copynote:empty{display:none}
+
+/* Footer */
+/* Sold record */
+.soldintro{padding-top:24px}
+.soldintro p{margin:0 0 14px;color:var(--muted)}
+.soldbtn{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--orange);color:var(--orange);font:700 13px var(--body);padding:10px 16px;border-radius:10px;cursor:pointer}
+.soldbtn .n{font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.soldbtn:hover{background:#FDF1E8}
+.soldbtn[aria-pressed="true"]{background:var(--orange);color:#fff}
+.soldtop h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,3vw,32px);color:var(--navy);margin:0;letter-spacing:-.01em}
+.soldtop p{margin:8px 0 0;color:var(--muted);max-width:52ch}
+.soldstats{display:flex;gap:12px;flex-wrap:wrap}
+.soldstat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 18px;min-width:120px}
+.soldstat b{display:block;font-family:var(--display);font-weight:800;font-size:28px;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}
+.soldstat.big b{color:var(--orange)}
+.soldstat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.card.sold:hover{transform:none;box-shadow:none}
+.card.sold .media img{filter:saturate(.85)}
+.soldtag{position:absolute;right:10px;top:10px;background:var(--orange);color:#fff;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 9px;border-radius:6px}
+.soldlabel{font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--orange);text-transform:uppercase}
+.when{font-size:12px;color:var(--muted)}
+.more{display:block;margin:0 auto 48px;border:1px solid var(--line-2);background:var(--panel);color:var(--navy);font:700 14px var(--body);padding:12px 20px;border-radius:10px;cursor:pointer}
+.more:hover{border-color:var(--navy)}
+.stat a{color:inherit;text-decoration:none}
+footer{background:var(--navy);color:#C9D2E0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:36px;padding-bottom:40px}
+footer h2{font-family:var(--display);font-weight:800;font-size:18px;color:#fff;margin:0 0 6px;letter-spacing:.01em}
+footer p{margin:0}
+footer .links{display:flex;flex-direction:column;gap:4px;text-align:right}
+footer a{text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .small{color:#8E9AB0;font-size:13px;margin-top:10px}
+
+@media (max-width:760px){
+  .intro .wrap{grid-template-columns:1fr}
+  .brand img{height:72px}
+  .nav .wrap{min-height:0;justify-content:center}
+  .contact a:not(.ig) span{display:none}
+  footer .links{text-align:left}
+  .toolbar{position:static}
+  .toolbar .wrap{gap:8px}
+  .seg{width:100%;overflow-x:auto}
+  .seg button{flex:1 0 auto;justify-content:center;padding:7px 7px;gap:4px}
+  .toolbar select{width:100%}
+  .soldbtn{width:100%;justify-content:center}
+  .soldstats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .soldstat{min-width:0}
+  .soldstat.range{grid-column:1/-1;order:-1}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .body{padding:10px 10px 12px}
+  .player{font-size:15px}
+  .price{font-size:16px}
+  .buy{font-size:13px;padding:10px 8px}
+  .media.empty .mark{font-size:38px}
+  .flip{font-size:11px;padding:5px 8px}
+  .intro .wrap{padding-top:28px;padding-bottom:28px}
+  .intro p{font-size:15px}
+  .dgrid{grid-template-columns:1fr;gap:20px}
+  .dinfo{position:static}
+  .detail{padding:16px 16px 96px}
+  .dprice{font-size:28px}
+  .buybox{min-width:0}
+  .mbar{left:0;right:0;bottom:0;transform:none;border-radius:0;grid-auto-columns:1fr;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .mbar a{flex-direction:column;gap:3px;font-size:12px;padding:8px 4px}
+  .mbar a span.v{display:none}
+  body{padding-bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="./" aria-label="KU Sports Cards home"><img src="data:image/png;base64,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" alt="KU Sports Cards" width="281" height="104"></a>
+  <nav class="contact" id="contact" aria-label="Contact"></nav>
+</div></header>
+
+<section class="intro" id="top"><div class="wrap">
+  <div>
+    <h1>Find your next grail</h1>
+    <p>Every card here is available and ready to ship. Tap any card for a closer look, and when you find the one, click "I want this card" to message us.</p>
+    <div class="stats" id="stats"></div>
+  </div>
+</div></section>
+
+<div class="toolbar" role="region" aria-label="Filter cards"><div class="wrap">
+  <div class="seg" id="tabs" role="tablist" aria-label="Card type"></div>
+  <button class="soldbtn" id="soldtab" aria-pressed="false">Sold <span class="n" id="soldn"></span></button>
+  <div class="seg" id="sports" aria-label="Sport"></div>
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="q" placeholder="Search player, set or parallel" aria-label="Search cards"></label>
+  <select id="sort" aria-label="Sort cards">
+    <option value="high">Price: high to low</option>
+    <option value="low">Price: low to high</option>
+    <option value="new">Newest first</option>
+  </select>
+</div></div>
+
+<section class="detail wrap" id="detail" aria-live="polite"></section>
+
+<main class="wrap">
+  <div class="soldintro" id="soldintro" hidden>
+    <p>Every card here has found a new home with a collector. Individual sale prices stay private.</p>
+    <div class="soldstats" id="soldstats"></div>
+  </div>
+  <div class="resultbar"><span id="count"></span><span id="rnote">Prices in USD</span></div>
+  <div class="grid" id="grid" role="tabpanel"></div>
+</main>
+
+
+<footer><div class="wrap">
+  <div>
+    <h2>KU Sports Cards</h2>
+    <p>The best quality at the best price.</p>
+    <p class="small">Shipping is arranged when you message us. Inventory updated Dec 2, 2026</p>
+  </div>
+  <div class="links" id="footlinks"></div>
+</div></footer>
+
+<nav class="mbar" id="mbar" aria-label="Contact us"></nav>
+<div class="buywrap" id="buy"></div>
+<div class="toast" id="toast" role="dialog" aria-live="polite" aria-label="Contact details"></div>
+
+<script>
+/* ---- EDIT THESE ---- */
+const SHOP = {
+  name: "KU Sports Cards",
+  instagram: "https://www.instagram.com/kusportscards/",
+  email: "kucardcollector@gmail.com",
+  phone: ""   /* left blank on purpose: no phone number anywhere on the site */
+};
+/* -------------------- */
+const CARDS = [{"id":"C047","player":"Miguel Cabrera","year":"2006","set":"Bowman Chrome Gold /50","sport":"MLB","grade":"","cert":"","ask":300.0,"serial":"/50","date":"2026-08-15"},{"id":"C002","player":"Kobe Bryant","year":"2012-13","set":"Preferred Patch #/199 Draft 1996 Booklet Ray Allen Iverson","sport":"NBA","grade":"","cert":"","ask":450.0,"serial":"/199","date":"2026-09-12"},{"id":"C006","player":"Patrick Mahomes","year":"2022","set":"Spectra High Voltage NFL Shield 1/1","sport":"NFL","grade":"PSA 5","cert":"","ask":4000.0,"serial":"1/1","date":"2026-10-12"},{"id":"C078","player":"Patrick Mahomes","year":"2018","set":"Donruss Black Press Proof 1/1","sport":"NFL","grade":"PSA 7","cert":"","ask":10000.0,"serial":"1/1","date":"2026-10-03"},{"id":"C079","player":"Andrew Wiggins","year":"2021","set":"Spectra Black Prizm 1/1","sport":"NBA","grade":"","cert":"","ask":100.0,"serial":"1/1","date":"2026-10-06"},{"id":"C080","player":"Aaron Donald","year":"2014","set":"Topps Finest Red Refractor /50","sport":"NFL","grade":"PSA 8","cert":"","ask":150.0,"serial":"/50","date":"2026-10-06"},{"id":"C081","player":"Nikola Jokic","year":"2017","set":"Prestige Bonus Shots Crystal Auto","sport":"NBA","grade":"PSA 9","cert":"","ask":450.0,"serial":"","date":"2026-10-07"},{"id":"C082","player":"Patrick Mahomes","year":"2020","set":"Luminance Dynamic Platinum 1/1","sport":"NFL","grade":"","cert":"","ask":2000.0,"serial":"1/1","date":"2026-10-08"},{"id":"C083","player":"Patrick Mahomes","year":"2025","set":"Rookies and Stars Airborne Black Lazer 1/1","sport":"NFL","grade":"PSA 8","cert":"","ask":2000.0,"serial":"1/1","date":"2026-10-11"},{"id":"C084","player":"Patrick Mahomes","year":"2021","set":"Chronicles Magnitude Holo 1/1","sport":"NFL","grade":"CGC Auth","cert":"","ask":1250.0,"serial":"1/1","date":"2026-10-11"},{"id":"C085","player":"Jonathan Taylor","year":"2020","set":"Panini One and One RPA /5","sport":"NFL","grade":"PSA 8","cert":"","ask":450.0,"serial":"/5","date":"2026-10-11"},{"id":"C086","player":"Josh Allen","year":"2018","set":"Select Orange /49","sport":"NFL","grade":"","cert":"","ask":850.0,"serial":"/49","date":"2026-10-12"},{"id":"C087","player":"Josh Allen","year":"2018","set":"Select Maroon /99","sport":"NFL","grade":"","cert":"","ask":850.0,"serial":"/99","date":"2026-10-12"},{"id":"C088","player":"Michael Jordan","year":"1986","set":"Fleer","sport":"NBA","grade":"SGC 1","cert":"","ask":4500.0,"serial":"","date":"2026-09-21"},{"id":"C089","player":"Josh Allen","year":"2018","set":"Optic Purple /50","sport":"NFL","grade":"PSA 9","cert":"","ask":2500.0,"serial":"/50","date":"2026-09-11"},{"id":"C090","player":"Ashton Jeanty","year":"2025","set":"Prizm Gold /10","sport":"NFL","grade":"PSA 9","cert":"","ask":1250.0,"serial":"/10","date":"2026-10-04"},{"id":"C050","player":"Patrick Mahomes","year":"2017","set":"Optic Purple /50","sport":"NFL","grade":"PSA 8","cert":"","ask":8000.0,"serial":"/50","date":"2025-12-22"},{"id":"C007","player":"Patrick Mahomes","year":"2023","set":"Spectra Max Impact Gold Vinyl 1/1","sport":"NFL","grade":"PSA 7","cert":"","ask":4000.0,"serial":"1/1","date":"2026-10-12"},{"id":"C008","player":"Bobby Witt Jr.","year":"2022","set":"Topps UK Edition Gold /25","sport":"MLB","grade":"PSA 9","cert":"","ask":500.0,"serial":"/25","date":"2026-08-12"},{"id":"C009","player":"Patrick Mahomes","year":"2017","set":"Donruss Gold Press Proof /50","sport":"NFL","grade":"PSA 7","cert":"","ask":7500.0,"serial":"/50","date":"2025-12-06"},{"id":"C010","player":"Devonta Smith","year":"2021","set":"The National Rookies Material Hyperplaid 1/1","sport":"NFL","grade":"SGC 9.5","cert":"","ask":350.0,"serial":"1/1","date":"2024-05-10"},{"id":"C013","player":"Jalen Hurts","year":"2020","set":"Optic Pink Velocity /79","sport":"NFL","grade":"BGS 8.5","cert":"","ask":195.0,"serial":"/79","date":"2025-10-01"},{"id":"C014","player":"Justin Jefferson","year":"2020","set":"Donruss Black Press Proof /10","sport":"NFL","grade":"","cert":"","ask":600.0,"serial":"/10","date":"2025-09-20"},{"id":"C017","player":"Peyton Manning","year":"2020","set":"Flawless Platinum Auto 1/1","sport":"NFL","grade":"","cert":"","ask":3000.0,"serial":"1/1","date":"2026-09-12"},{"id":"C018","player":"Peyton Manning","year":"2020","set":"Spectra Gold Vinyl Auto 1/1","sport":"NFL","grade":"","cert":"","ask":2000.0,"serial":"1/1","date":"2026-09-12"},{"id":"C020","player":"Vladimir Guerrero Jr.","year":"2019","set":"Bowman Chrome Prime Superfractor Auto 1/1","sport":"MLB","grade":"","cert":"","ask":1300.0,"serial":"1/1","date":"2026-08-11"},{"id":"C021","player":"Terry Bradshaw","year":"2025","set":"Prizm Black Nebula 1/1 Auto","sport":"NFL","grade":"","cert":"","ask":2000.0,"serial":"1/1","date":"2026-05-22"},{"id":"C096","player":"Jimmy Butler","year":"2021","set":"Origins Black 1/1","sport":"NBA","grade":"","cert":"","ask":225.0,"serial":"1/1","date":"2026-02-05"},{"id":"C024","player":"Rashee Rice","year":"2023","set":"Contenders Optic Gold Auto /10","sport":"NFL","grade":"","cert":"","ask":420.0,"serial":"/10","date":"2026-02-05"},{"id":"C025","player":"Rashee Rice","year":"2023","set":"Contenders Optic Red White Blue /13","sport":"NFL","grade":"","cert":"","ask":250.0,"serial":"/13","date":"2026-02-05"},{"id":"C028","player":"Bart Starr / Len Dawson","year":"2007","set":"Topps Co-Signatures Plate Auto 1/1","sport":"NFL","grade":"","cert":"","ask":550.0,"serial":"1/1","date":"2026-02-05"},{"id":"C029","player":"Jac Caglianone","year":"2026","set":"Topps Wood RC /25","sport":"MLB","grade":"","cert":"","ask":400.0,"serial":"/25","date":"2026-05-05"},{"id":"C030","player":"David Ortiz","year":"2025","set":"Museum Collection Patch Auto /25","sport":"MLB","grade":"","cert":"","ask":110.0,"serial":"/25","date":"2026-08-16"},{"id":"C033","player":"Sandy Koufax","year":"2020","set":"Tribute Plate Auto 1/1","sport":"MLB","grade":"","cert":"","ask":1000.0,"serial":"1/1","date":"2026-08-16"},{"id":"C034","player":"Bo Nix","year":"2024","set":"Optic Purple /50","sport":"NFL","grade":"","cert":"","ask":250.0,"serial":"/50","date":"2026-05-29"},{"id":"C036","player":"Didier Drogba","year":"2022","set":"Topps Finest Prized Footballers Superfractor 1/1","sport":"Soccer","grade":"","cert":"","ask":1500.0,"serial":"1/1","date":"2026-08-16"},{"id":"C108","player":"Shohei Ohtani","year":"2019","set":"Topps Chrome Rookie Cup Blue /150","sport":"MLB","grade":"","cert":"","ask":1300.0,"serial":"/150","date":"2026-09-30"},{"id":"C072","player":"Tom Brady","year":"2006","set":"Topps Finest Black Refractor /99","sport":"NFL","grade":"","cert":"","ask":4000.0,"serial":"/99","date":"2026-11-08"},{"id":"C041","player":"Tom Brady","year":"2012","set":"Elite Die Cut /88","sport":"NFL","grade":"","cert":"","ask":225.0,"serial":"/88","date":"2026-11-08"},{"id":"C042","player":"Tom Brady","year":"2013","set":"Elite Die Cut /88","sport":"NFL","grade":"","cert":"","ask":225.0,"serial":"/88","date":"2026-11-08"},{"id":"C044","player":"Tom Brady","year":"2014","set":"Spectra Blue /49","sport":"NFL","grade":"","cert":"","ask":350.0,"serial":"/49","date":"2026-11-08"},{"id":"C045","player":"Tom Brady","year":"2006","set":"Topps Finest Red Xfractor /250","sport":"NFL","grade":"","cert":"","ask":1600.0,"serial":"/250","date":"2026-11-08"},{"id":"C046","player":"Tom Brady","year":"2005","set":"Playoff Honors Game Day /100","sport":"NFL","grade":"","cert":"","ask":250.0,"serial":"/100","date":"2026-11-08"},{"id":"C094","player":"Patrick Mahomes","year":"2018","set":"Optic Green /5","sport":"NFL","grade":"PSA 9","cert":"","ask":2200.0,"serial":"/5","date":"2026-11-08"},{"id":"C097","player":"Jahmyr Gibbs","year":"2023","set":"Plates and Patches NFL Shield 1/1","sport":"NFL","grade":"","cert":"","ask":3500.0,"serial":"1/1","date":"2026-11-20"},{"id":"C100","player":"Ray Allen","year":"1998","set":"Fleer Tradition Classic '61 /61","sport":"NBA","grade":"PSA 7","cert":"","ask":650.0,"serial":"/61","date":"2026-11-20"},{"id":"C101","player":"Josh Allen","year":"2020","set":"Spectra Nebula /2","sport":"NFL","grade":"PSA 7","cert":"","ask":700.0,"serial":"/2","date":"2026-11-20"},{"id":"C104","player":"Derrick Rose","year":"2008","set":"SPX RPA /99","sport":"NBA","grade":"","cert":"","ask":450.0,"serial":"/99","date":"2026-11-20"},{"id":"C106","player":"Travis Wilson","year":"2006","set":"Playoff National Treasures Rookie Shield 1/1","sport":"NFL","grade":"","cert":"","ask":250.0,"serial":"1/1","date":"2026-11-21"},{"id":"C109","player":"Andy Reid","year":"2025","set":"Mosaic Showtime Auto 1/1","sport":"NFL","grade":"","cert":"","ask":1500.0,"serial":"1/1","date":"2026-11-21"},{"id":"C110","player":"Mahomes / Kelce / Hardman","year":"2019","set":"Playbook Patch 1/1","sport":"NFL","grade":"PSA Authentic","cert":"","ask":1500.0,"serial":"1/1","date":"2026-10-15"},{"id":"C111","player":"Mark Cuban","year":"2005","set":"SP Game Used Significance Auto /100","sport":"NBA","grade":"","cert":"","ask":400.0,"serial":"/100","date":"2026-11-06"},{"id":"C113","player":"Patrick Mahomes","year":"2020","set":"Immaculate Eye Black Patch Auto /5","sport":"NFL","grade":"","cert":"","ask":3500.0,"serial":"/5","date":"2026-11-21"},{"id":"C115","player":"Patrick Mahomes","year":"2019","set":"Obsidian Eclipse Materials Nike Patch 1/1","sport":"NFL","grade":"BGS 9","cert":"","ask":10000.0,"serial":"1/1","date":"2026-11-21"},{"id":"C116","player":"Rodri","year":"2024","set":"Select FIFA Black 1/1","sport":"Soccer","grade":"PSA 7","cert":"","ask":850.0,"serial":"1/1","date":"2026-11-23"},{"id":"C119","player":"Stephen Curry","year":"2016","set":"Excalibur Memorable Memorabilia Patch","sport":"NBA","grade":"","cert":"","ask":130.0,"serial":"","date":"2026-11-23"},{"id":"C120","player":"Misty's Gyarados","year":"2000","set":"Gym Challenge Holo","sport":"Pok\u00e9mon","grade":"BGS 9","cert":"","ask":450.0,"serial":"","date":"2026-11-23"},{"id":"C122","player":"Paige Bueckers","year":"2025","set":"Prizm Silver Auto","sport":"WNBA","grade":"","cert":"","ask":400.0,"serial":"","date":"2026-11-23"},{"id":"C123","player":"Trevor Lawrence","year":"2023","set":"National Treasures Nike Patch Quad 1/1","sport":"NFL","grade":"","cert":"","ask":500.0,"serial":"1/1","date":"2026-11-23"},{"id":"C124","player":"Olaivavega Ioane","year":"2026","set":"Bowman Chrome Padparadscha 1/1","sport":"NFL","grade":"","cert":"","ask":400.0,"serial":"1/1","date":"2026-11-23"},{"id":"C125","player":"Alex Sarr","year":"2026","set":"Topps Finest Superfractor 1/1","sport":"NBA","grade":"","cert":"","ask":500.0,"serial":"1/1","date":"2026-11-23"},{"id":"C127","player":"James Harden","year":"2009","set":"Bowman '48 Rookie /2009","sport":"NBA","grade":"PSA 10","cert":"","ask":350.0,"serial":"/2009","date":"2026-11-23"},{"id":"C128","player":"Patrick Mahomes","year":"2024","set":"Spectra Sunday Spectacle Gold Vinyl 1/1","sport":"NFL","grade":"PSA 8.5","cert":"","ask":3500.0,"serial":"1/1","date":"2026-11-23"},{"id":"C129","player":"Aaron Judge","year":"2017","set":"Topps Archives Pink Rookie Auto /150","sport":"MLB","grade":"","cert":"","ask":2000.0,"serial":"/150","date":"2026-11-24"},{"id":"C130","player":"Justin Jefferson","year":"2023","set":"Certified Black 1/1","sport":"NFL","grade":"","cert":"","ask":500.0,"serial":"1/1","date":"2026-11-24"},{"id":"C131","player":"Satchel Paige","year":"1953","set":"Topps","sport":"MLB","grade":"PSA 2.5","cert":"","ask":1750.0,"serial":"","date":"2026-11-24"},{"id":"C132","player":"Kobe Bryant","year":"2013","set":"Flawless Patches Ruby /15","sport":"NBA","grade":"PSA 9","cert":"","ask":9000.0,"serial":"/15","date":"2026-11-24"},{"id":"C133","player":"Ja'Marr Chase","year":"2021","set":"National Treasures RPA /99","sport":"NFL","grade":"PSA Authentic/10","cert":"","ask":1600.0,"serial":"/99","date":"2026-11-24"},{"id":"C134","player":"Courtland Sutton","year":"2019","set":"Flawless Nike Patch /2","sport":"NFL","grade":"","cert":"","ask":500.0,"serial":"/2","date":"2026-11-27"},{"id":"C135","player":"Travis Kelce","year":"2020","set":"Donruss Downtown","sport":"NFL","grade":"","cert":"","ask":550.0,"serial":"","date":"2026-11-27"},{"id":"C136","player":"Jacksonville Jaguars","year":"2023","set":"National Treasures Jaguars Quad NFL Shield Patch 1/1","sport":"NFL","grade":"","cert":"","ask":450.0,"serial":"1/1","date":"2026-11-28"},{"id":"C137","player":"LaMarcus Aldridge","year":"2014","set":"Flawless Patch Auto /15","sport":"NBA","grade":"","cert":"","ask":90.0,"serial":"/15","date":"2026-11-28"},{"id":"C138","player":"Brian Dawkins","year":"2005","set":"Reflections Auto /99","sport":"NFL","grade":"","cert":"","ask":100.0,"serial":"/99","date":"2026-11-28"}];
+/* Card photos: files in this page's photos/ folder, front then back. */
+const PHOTOS = {"C002":["photos/C002-front.jpg","photos/C002-back.jpg"],"C004":["photos/C004-front.jpg","photos/C004-back.jpg"],"C005":["photos/C005-front.jpg","photos/C005-back.jpg"],"C006":["photos/C006-front.jpg","photos/C006-back.jpg"],"C007":["photos/C007-front.jpg","photos/C007-back.jpg"],"C008":["photos/C008-front.jpg","photos/C008-back.jpg"],"C009":["photos/C009-front.jpg","photos/C009-back.jpg"],"C010":["photos/C010-front.jpg","photos/C010-back.jpg"],"C011":["photos/C011-front.jpg","photos/C011-back.jpg"],"C013":["photos/C013-front.jpg","photos/C013-back.jpg"],"C014":["photos/C014-front.jpg","photos/C014-back.jpg"],"C015":["photos/C015-front.jpg","photos/C015-back.jpg"],"C016":["photos/C016-front.jpg","photos/C016-back.jpg"],"C017":["photos/C017-front.jpg","photos/C017-back.jpg"],"C018":["photos/C018-front.jpg","photos/C018-back.jpg"],"C019":["photos/C019-front.jpg","photos/C019-back.jpg"],"C020":["photos/C020-front.jpg","photos/C020-back.jpg"],"C021":["photos/C021-front.jpg","photos/C021-back.jpg"],"C022":["photos/C022-front.jpg","photos/C022-back.jpg"],"C024":["photos/C024-front.jpg","photos/C024-back.jpg"],"C025":["photos/C025-front.jpg","photos/C025-back.jpg"],"C028":["photos/C028-front.jpg","photos/C028-back.jpg"],"C029":["photos/C029-front.jpg","photos/C029-back.jpg"],"C030":["photos/C030-front.jpg","photos/C030-back.jpg"],"C031":["photos/C031-front.jpg","photos/C031-back.jpg"],"C032":["photos/C032-front.jpg","photos/C032-back.jpg"],"C033":["photos/C033-front.jpg","photos/C033-back.jpg"],"C034":["photos/C034-front.jpg","photos/C034-back.jpg"],"C035":["photos/C035-front.jpg","photos/C035-back.jpg"],"C036":["photos/C036-front.jpg","photos/C036-back.jpg"],"C038":["photos/C038-front.jpg","photos/C038-back.jpg"],"C040":["photos/C040-front.jpg","photos/C040-back.jpg"],"C041":["photos/C041-front.jpg","photos/C041-back.jpg"],"C042":["photos/C042-front.jpg","photos/C042-back.jpg"],"C043":["photos/C043-front.jpg","photos/C043-back.jpg"],"C044":["photos/C044-front.jpg","photos/C044-back.jpg"],"C045":["photos/C045-front.jpg","photos/C045-back.jpg"],"C046":["photos/C046-front.jpg","photos/C046-back.jpg"],"C047":["photos/C047-front.jpg","photos/C047-back.jpg"],"C050":["photos/C050-front.jpg","photos/C050-back.jpg"],"C071":["photos/C071-front.jpg","photos/C071-back.jpg"],"C072":["photos/C072-front.jpg","photos/C072-back.jpg"],"C074":["photos/C074-front.jpg","photos/C074-back.jpg"],"C078":["photos/C078-front.jpg","photos/C078-back.jpg"],"C081":["photos/C081-front.jpg","photos/C081-back.jpg"],"C082":["photos/C082-front.jpg","photos/C082-back.jpg"],"C083":["photos/C083-front.jpg","photos/C083-back.jpg"],"C084":["photos/C084-front.jpg","photos/C084-back.jpg"],"C085":["photos/C085-front.jpg","photos/C085-back.jpg"],"C086":["photos/C086-front.jpg","photos/C086-back.jpg"],"C087":["photos/C087-front.jpg","photos/C087-back.jpg"],"C088":["photos/C088-front.jpg","photos/C088-back.jpg"],"C089":["photos/C089-front.jpg","photos/C089-back.jpg"],"C090":["photos/C090-front.jpg","photos/C090-back.jpg"],"C091":["photos/C091-front.jpg","photos/C091-back.jpg"],"C092":["photos/C092-front.jpg","photos/C092-back.jpg"],"C093":["photos/C093-front.jpg","photos/C093-back.jpg"],"C094":["photos/C094-front.jpg","photos/C094-back.jpg"],"C095":["photos/C005-front.jpg","photos/C005-back.jpg"],"C096":["photos/C096-front.jpg","photos/C096-back.jpg"],"C097":["photos/C097-front.jpg","photos/C097-back.jpg"],"C098":["photos/C098-front.jpg","photos/C098-back.jpg"],"C099":["photos/C099-front.jpg","photos/C099-back.jpg"],"C100":["photos/C100-front.jpg","photos/C100-back.jpg"],"C101":["photos/C101-front.jpg","photos/C101-back.jpg"],"C102":["photos/C102-front.jpg","photos/C102-back.jpg"],"C103":["photos/C103-front.jpg","photos/C103-back.jpg"],"C104":["photos/C104-front.jpg","photos/C104-back.jpg"],"C106":["photos/C106-front.jpg","photos/C106-back.jpg"],"C107":["photos/C107-front.jpg","photos/C107-back.jpg"],"C109":["photos/C109-front.jpg","photos/C109-back.jpg"],"C110":["photos/C110-front.jpg","photos/C110-back.jpg"],"C111":["photos/C111-front.jpg","photos/C111-back.jpg"],"C112":["photos/C112-front.jpg","photos/C112-back.jpg"],"C113":["photos/C113-front.jpg","photos/C113-back.jpg"],"C115":["photos/C115-front.jpg","photos/C115-back.jpg"],"C116":["photos/C116-front.jpg","photos/C116-back.jpg"],"C117":["photos/C117-front.jpg","photos/C117-back.jpg"],"C118":["photos/C118-front.jpg","photos/C118-back.jpg"],"C119":["photos/C119-front.jpg","photos/C119-back.jpg"],"C120":["photos/C120-front.jpg","photos/C120-back.jpg"],"C121":["photos/C121-front.jpg","photos/C121-back.jpg"],"C122":["photos/C122-front.jpg","photos/C122-back.jpg"],"C123":["photos/C123-front.jpg","photos/C123-back.jpg"],"C124":["photos/C124-front.jpg","photos/C124-back.jpg"],"C125":["photos/C125-front.jpg","photos/C125-back.jpg"],"C126":["photos/C126-front.jpg","photos/C126-back.jpg"],"C127":["photos/C127-front.jpg","photos/C127-back.jpg"],"C128":["photos/C128-front.jpg","photos/C128-back.jpg"],"C129":["photos/C129-front.jpg","photos/C129-back.jpg"],"C130":["photos/C130-front.jpg","photos/C130-back.jpg"],"C131":["photos/C131-front.jpg","photos/C131-back.jpg"],"C132":["photos/C132-front.jpg","photos/C132-back.jpg"],"C133":["photos/C133-front.jpg","photos/C133-back.jpg"],"C134":["photos/C134-front.jpg","photos/C134-back.jpg"],"C136":["photos/C136-front.jpg","photos/C136-back.jpg"],"C137":["photos/C137-front.jpg","photos/C137-back.jpg"],"C138":["photos/C138-front.jpg","photos/C138-back.jpg"],"S001":["photos/S001-front.jpg","photos/S001-back.jpg"],"S002":["photos/S002-front.jpg","photos/S002-back.jpg"]};
+
+/* Slab cert numbers by card inventory #. A Cert # column in the spreadsheet, if present, takes priority. */
+const CERTS = {"C004":"8529785","C095":"2287132","C006":"162347033","C007":"152008229","C008":"109137254","C009":"145961492","C010":"5180155","C011":"133430698","C013":"0015627881","C015":"77638980","C050":"145961493","C088":"1066537","C089":"87822652","C090":"154309195","C092":"44877679","C093":"134774345, 64199570, 144893911","C094":"63561304","C127":"99657600","C126":"119884488","C116":"148553369","C121":"156094497","C120":"0015638015","C128":"118104379","C101":"64767346","C100":"141063881","C098":"0011797548","C085":"63938052","C110":"79456935","C083":"150813467","C078":"77539546","C112":"107538051","C084":"6225965040","C081":"89752958","C115":"0012399889","C131":"95065599","C133":"157620921","C132":"49867278"};
+const SOLD = [{"pid":"C093","year":"1991","player":"Team USA (Dream Team)","set":"SkyBox Set 1, 2, 3","sport":"NBA","grade":"PSA 10","serial":"","sold":"2026-11-30"},{"pid":"S001","year":"1998","player":"Jason Kidd","set":"Skybox Premium Star Rubies /50","sport":"NBA","grade":"PSA 6","serial":"/50","sold":"2026-11-30"},{"pid":"C121","year":"2025","player":"Tim Tebow","set":"Prizm Silver Auto","sport":"NFL","grade":"PSA 10/10","serial":"","sold":"2026-11-26"},{"pid":"","year":"2024","player":"Emmitt Smith","set":"Topps Resurgence Superfractor Auto 1/1","sport":"NFL","grade":"","serial":"1/1","sold":"2026-11-26"},{"pid":"C099","year":"2019","player":"Patrick Mahomes","set":"Certified Mirror Gold Etch /25","sport":"NFL","grade":"","serial":"/25","sold":"2026-11-25"},{"pid":"C091","year":"2017","player":"LeBron James","set":"Immaculate Patch /23","sport":"NBA","grade":"","serial":"/23","sold":"2026-11-24"},{"pid":"C011","year":"2022","player":"Bobby Witt Jr.","set":"Topps Mini Pink /25","sport":"MLB","grade":"PSA 9","serial":"/25","sold":"2026-11-24"},{"pid":"C015","year":"2020","player":"Joe Burrow","set":"Optic Blue /179","sport":"NFL","grade":"PSA 10","serial":"/179","sold":"2026-11-24"},{"pid":"C022","year":"2025","player":"Juan Soto","set":"Museum Collection Bat Barrel Auto /10","sport":"MLB","grade":"","serial":"/10","sold":"2026-11-24"},{"pid":"","year":"2003","player":"LeBron James","set":"Topps RC","sport":"NBA","grade":"","serial":"","sold":"2026-11-24"},{"pid":"C038","year":"2020","player":"Bobby Witt Jr.","set":"Bowman 1st Paper Auto","sport":"MLB","grade":"","serial":"","sold":"2026-11-24"},{"pid":"C098","year":"2010","player":"Tom Brady","set":"Finest Red Refractor /25","sport":"NFL","grade":"BGS 9","serial":"/25","sold":"2026-11-24"},{"pid":"C102","year":"2025","player":"Bobby Witt Jr.","set":"Topps Dynasty Patch Auto /5 Sealed","sport":"MLB","grade":"","serial":"/5","sold":"2026-11-24"},{"pid":"C103","year":"2020","player":"Joe Burrow","set":"Donruss Gold Press Proof /50","sport":"NFL","grade":"","serial":"/50","sold":"2026-11-24"},{"pid":"C107","year":"2019","player":"Patrick Mahomes","set":"Panini One Patch Auto /35 Sealed","sport":"NFL","grade":"","serial":"/35","sold":"2026-11-24"},{"pid":"C112","year":"2017","player":"Patrick Mahomes","set":"Optic Bronze Rookie","sport":"NFL","grade":"PSA 6","serial":"","sold":"2026-11-24"},{"pid":"S002","year":"2019","player":"Patrick Mahomes","set":"Prizm Green Choice Auto /15","sport":"NFL","grade":"SGC 8.5/10","serial":"/15","sold":"2026-11-24"},{"pid":"C117","year":"2003","player":"Bo Jackson","set":"Donruss Legends of the Summer Auto /100","sport":"MLB","grade":"","serial":"/100","sold":"2026-11-24"},{"pid":"C118","year":"2014","player":"Bo Jackson","set":"Topps Finest Greats Blue Auto /125","sport":"MLB","grade":"","serial":"/125","sold":"2026-11-24"},{"pid":"C126","year":"2018","player":"Jalen Brunson","set":"Donruss Green Laser /99","sport":"NBA","grade":"PSA 9","serial":"/99","sold":"2026-11-24"},{"pid":"C004","year":"2000","player":"Tom Brady","set":"Bowman RC","sport":"NFL","grade":"SGC 8.5","serial":"","sold":"2026-11-21"},{"pid":"C095","year":"2000","player":"Tom Brady","set":"Bowman RC","sport":"NFL","grade":"SGC 8","serial":"","sold":"2026-11-21"},{"pid":"C016","year":"2005","player":"Willie Mays","set":"Donruss Playoff Prime Cuts Timeline Patch Auto 1/1","sport":"MLB","grade":"","serial":"1/1","sold":"2026-11-21"},{"pid":"C019","year":"2006","player":"John Elway","set":"Donruss Playoff Halls of Greatness Patch Auto 1/1","sport":"NFL","grade":"","serial":"1/1","sold":"2026-11-21"},{"pid":"C071","year":"2005","player":"Tom Brady","set":"Topps Finest Black Refractor /99","sport":"NFL","grade":"","serial":"/99","sold":"2026-11-21"},{"pid":"C074","year":"2009","player":"Tom Brady","set":"Bowman Draft Gold /10","sport":"NFL","grade":"","serial":"/10","sold":"2026-11-21"},{"pid":"C043","year":"2013","player":"Tom Brady","set":"Elite Panini Portraits /49","sport":"NFL","grade":"","serial":"/49","sold":"2026-11-21"},{"pid":"C092","year":"2018","player":"Patrick Mahomes","set":"Optic Purple Stars Jersey #'d 15/25","sport":"NFL","grade":"PSA 10","serial":"/25","sold":"2026-11-21"},{"pid":"","year":"2008","player":"Angel Reyes","set":"Bowman Chrome 1st Superfractor Auto 1/1","sport":"MLB","grade":"","serial":"1/1","sold":"2026-11-21"},{"pid":"","year":"2023","player":"Garrett Wilson","set":"Mosaic Black 1/1","sport":"NFL","grade":"PSA 10","serial":"1/1","sold":"2026-11-21"},{"pid":"C031","year":"2016","player":"Dwyane Wade","set":"Gala Silver Screen Autographs /10","sport":"NBA","grade":"","serial":"/10","sold":"2026-11-20"},{"pid":"C032","year":"2008","player":"Jamaal Charles","set":"Playoff National Treasures RPA /99","sport":"NFL","grade":"","serial":"/99","sold":"2026-11-20"},{"pid":"C035","year":"2021","player":"Nick Bolton","set":"Optic Gold Auto /10","sport":"NFL","grade":"","serial":"/10","sold":"2026-11-20"},{"pid":"","year":"2025","player":"Tyrese Haliburton","set":"Bowman Chrome Black /10","sport":"NBA","grade":"","serial":"/10","sold":"2026-11-17"},{"pid":"","year":"2025","player":"Mookie Betts","set":"Museum Collection Momentous Material /15","sport":"MLB","grade":"","serial":"/15","sold":"2026-11-17"},{"pid":"","year":"2017","player":"Patrick Mahomes","set":"Plates and Patches Rookie Quad Patch /75","sport":"NFL","grade":"","serial":"/75","sold":"2026-11-15"},{"pid":"","year":"2003","player":"Tom Brady","set":"Topps Finest Refractor /199","sport":"NFL","grade":"","serial":"/199","sold":"2026-11-15"},{"pid":"","year":"2005","player":"Tom Brady","set":"Donruss Zenith Gold /50","sport":"NFL","grade":"","serial":"/50","sold":"2026-11-11"},{"pid":"","year":"2007","player":"Tom Brady","set":"Ultimate Collection Gold /10","sport":"NFL","grade":"","serial":"/10","sold":"2026-11-11"},{"pid":"","year":"2013","player":"Tom Brady","set":"Topps Orange Rainbow /50","sport":"NFL","grade":"RCR 9","serial":"/50","sold":"2026-11-11"},{"pid":"","year":"2004","player":"Tom Brady","set":"Bowman's Best Red /50","sport":"NFL","grade":"","serial":"/50","sold":"2026-11-10"},{"pid":"","year":"2002","player":"Tom Brady","set":"Fleer Premium /100","sport":"NFL","grade":"","serial":"/100","sold":"2026-11-10"},{"pid":"","year":"2025","player":"Luka Doncic","set":"Topps Chrome Black Shock /10","sport":"NBA","grade":"","serial":"/10","sold":"2026-11-09"},{"pid":"","year":"2023","player":"Patrick Mahomes","set":"Obsidian Electric Etch Blue Finite 1/1","sport":"NFL","grade":"PSA 8","serial":"1/1","sold":"2026-11-09"},{"pid":"","year":"2020","player":"Joe Burrow","set":"Optic Blue /179","sport":"NFL","grade":"PSA 9","serial":"/179","sold":"2026-11-07"},{"pid":"","year":"2011","player":"Salvador Perez","set":"Bowman Sterling Gold Refractor /50","sport":"MLB","grade":"BGS 9.5","serial":"/50","sold":"2026-11-07"},{"pid":"","year":"2020","player":"Jalen Hurts","set":"Optic Purple /50","sport":"NFL","grade":"PSA 9","serial":"/50","sold":"2026-11-07"},{"pid":"","year":"2021","player":"Jalen Hurts","set":"Optic Purple /50","sport":"NFL","grade":"PSA 9","serial":"/50","sold":"2026-11-07"},{"pid":"","year":"2022","player":"Jalen Hurts","set":"Optic Purple /50","sport":"NFL","grade":"PSA 9","serial":"/50","sold":"2026-11-07"},{"pid":"","year":"2020","player":"Jalen Hurts","set":"Optic Orange /199","sport":"NFL","grade":"PSA 9","serial":"/199","sold":"2026-11-07"},{"pid":"","year":"2020","player":"Jalen Hurts","set":"Optic Aqua /299","sport":"NFL","grade":"PSA 10","serial":"/299","sold":"2026-11-07"},{"pid":"","year":"2020","player":"Jalen Hurts","set":"Optic Aqua /299","sport":"NFL","grade":"PSA 9","serial":"/299","sold":"2026-11-07"},{"pid":"","year":"2014","player":"Jimmy Garoppolo","set":"Flawless RPA /5","sport":"NFL","grade":"BGS 9","serial":"/5","sold":"2026-11-07"},{"pid":"","year":"2025","player":"Josh Allen","set":"Topps Chrome Gold Geometric /50","sport":"NFL","grade":"","serial":"/50","sold":"2026-11-05"},{"pid":"","year":"2022","player":"Bobby Witt Jr.","set":"Topps Update Gold /2022 PSA 10","sport":"MLB","grade":"","serial":"/2022","sold":"2026-11-04"},{"pid":"","year":"2021","player":"Ja'Marr Chase","set":"Select Green RPA /5","sport":"NFL","grade":"PSA Auth","serial":"/5","sold":"2026-10-30"},{"pid":"","year":"2020","player":"Joe Burrow","set":"Optic Gold /10","sport":"NFL","grade":"PSA 8","serial":"/10","sold":"2026-10-24"},{"pid":"","year":"2020","player":"Joe Burrow","set":"Optic Purple /50","sport":"NFL","grade":"PSA 9","serial":"/50","sold":"2026-10-24"},{"pid":"","year":"2021","player":"Devonta Smith","set":"Flawless RPA /15","sport":"NFL","grade":"","serial":"/15","sold":"2026-10-24"},{"pid":"","year":"2025","player":"Justin Jefferson","set":"Luminance Autograph Gold /20","sport":"NFL","grade":"PSA 10","serial":"/20","sold":"2026-10-24"},{"pid":"","year":"2020","player":"Fernando Tatis Jr.","set":"Triple Threads Auto Wood Relic 1/1","sport":"MLB","grade":"BGS 9","serial":"1/1","sold":"2026-10-24"},{"pid":"","year":"2022","player":"Breece Hall","set":"Contenders Optic Cracked Ice Auto /22","sport":"NFL","grade":"","serial":"/22","sold":"2026-10-24"},{"pid":"","year":"2023","player":"Jaxon Smith-Njigba","set":"Draft Day Auto","sport":"NFL","grade":"","serial":"","sold":"2026-10-24"},{"pid":"","year":"2025","player":"Larry Fitzgerald","set":"Impeccable Extravagance Patch Auto /15","sport":"NFL","grade":"","serial":"/15","sold":"2026-10-24"},{"pid":"","year":"2019","player":"Scottie Pippen","set":"Mosaic Black 1/1","sport":"NBA","grade":"","serial":"1/1","sold":"2026-10-19"},{"pid":"","year":"2001","player":"Drew Brees","set":"Bowman Chrome Refractor /1999","sport":"NFL","grade":"","serial":"/1999","sold":"2026-10-15"},{"pid":"","year":"2018","player":"Jalen Brunson","set":"Certified Rookie Roll Call Auto","sport":"NBA","grade":"","serial":"","sold":"2026-10-14"},{"pid":"","year":"2019","player":"Lamar Jackson","set":"Select Green Prizm /5","sport":"NFL","grade":"PSA 10","serial":"/5","sold":"2026-10-13"},{"pid":"","year":"2021","player":"Ja'Marr Chase","set":"Donruss Bronze Auto","sport":"NFL","grade":"","serial":"","sold":"2026-10-11"},{"pid":"","year":"2025","player":"Aaron Judge","set":"Topps Black Auto /10 Sealed","sport":"MLB","grade":"","serial":"/10","sold":"2026-10-08"},{"pid":"","year":"2013","player":"Travis Kelce","set":"Prizm Orange /50","sport":"NFL","grade":"BGS 9","serial":"/50","sold":"2026-10-05"},{"pid":"","year":"2025","player":"Shaun Alexander","set":"Immaculate Relic Platinum 1/1","sport":"NFL","grade":"PSA 9","serial":"1/1","sold":"2026-10-05"},{"pid":"","year":"2020","player":"Anthony Edwards","set":"Prizm Choice Auto","sport":"NBA","grade":"PSA 10","serial":"","sold":"2026-10-05"},{"pid":"","year":"2021","player":"Anthony Edwards","set":"Prizm Choice Auto","sport":"NBA","grade":"PSA 10","serial":"","sold":"2026-10-05"},{"pid":"","year":"2017","player":"Patrick Mahomes","set":"Optic the Rookies Gold /10","sport":"NFL","grade":"BGS 8","serial":"/10","sold":"2026-10-03"},{"pid":"","year":"2017","player":"Patrick Mahomes","set":"Select Jumbo Green Patch /5","sport":"NFL","grade":"PSA 9","serial":"/5","sold":"2026-10-02"},{"pid":"","year":"2020","player":"CeeDee Lamb","set":"Optic Gold /10","sport":"NFL","grade":"PSA 9","serial":"/10","sold":"2026-10-01"},{"pid":"","year":"2020","player":"CeeDee Lamb","set":"Optic Lime Green /35","sport":"NFL","grade":"PSA 10","serial":"/35","sold":"2026-10-01"},{"pid":"","year":"2018","player":"Shohei Ohtani","set":"Topps Update Warm - Up Shirt","sport":"MLB","grade":"PSA 10","serial":"","sold":"2026-09-24"},{"pid":"","year":"2011","player":"Salvador Perez","set":"Bowman Chrome Gold /50","sport":"MLB","grade":"PSA 9","serial":"/50","sold":"2026-09-21"},{"pid":"","year":"2026","player":"Dwyane Wade","set":"Topps Motif Auto 1/1","sport":"NBA","grade":"","serial":"1/1","sold":"2026-09-20"},{"pid":"","year":"2017","player":"Patrick Mahomes","set":"Phoenix Rookie Rising Pink /199","sport":"NFL","grade":"BGS 9","serial":"/199","sold":"2026-09-16"},{"pid":"","year":"2023","player":"Albert Pujols","set":"Topps Dynasty Patch Auto /10","sport":"MLB","grade":"BGS 8.5","serial":"/10","sold":"2026-09-13"},{"pid":"","year":"2020","player":"Joe Burrow","set":"Optic Purple /50","sport":"NFL","grade":"PSA 10","serial":"/50","sold":"2026-09-09"},{"pid":"","year":"2024","player":"Albert Pujols","set":"Dynasty Patch Auto /10","sport":"MLB","grade":"BGS 9","serial":"/10","sold":"2026-09-08"},{"pid":"","year":"2023","player":"Patrick Mahomes","set":"Spectra Infrared Gold Vinyl 1/1","sport":"NFL","grade":"PSA 9","serial":"1/1","sold":"2026-08-15"},{"pid":"","year":"2014","player":"Shaquille O'Neal","set":"Immaculate Jersey Patch Auto /34","sport":"NBA","grade":"","serial":"/34","sold":"2026-07-06"},{"pid":"","year":"2025","player":"Michael Salina","set":"Bowman Draft 1st Black 1/1","sport":"MLB","grade":"","serial":"1/1","sold":"2026-05-20"}];
+const SOLDRANGE = {"min": 100.0, "max": 7300.0};
+CARDS.forEach(c => { if (!c.cert && CERTS[c.id]) c.cert = CERTS[c.id]; });
+
+const $ = s => document.querySelector(s);
+/* Each card has its own page at cards/<name>.html (built with the site). */
+const slug = c => `${c.year} ${c.player} ${c.set} ${c.grade} ${c.id}`.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const money = n => "$" + n.toLocaleString("en-US",{maximumFractionDigits:0});
+const esc = t => String(t).replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const state = {sport:"All", view:"all", q:"", sort:"high"};
+{ const u = new URLSearchParams(location.search);
+  if (["all","graded","one","raw","sold"].includes(u.get("view"))) state.view = u.get("view");
+  if (u.get("q")) { state.q = u.get("q").toLowerCase(); }
+  if (u.get("sport")) state.sport = u.get("sport"); }
+
+const ICON = {
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>'
+};
+const handle = SHOP.instagram ? "@" + SHOP.instagram.replace(/\/+$/,"").split("/").pop() : "";
+const links = [];
+if (SHOP.phone) links.push(`<a href="tel:${SHOP.phone.replace(/[^0-9+]/g,"")}">${ICON.phone}<span>${SHOP.phone}</span></a>`);
+if (SHOP.email) links.push(`<a href="mailto:${SHOP.email}">${ICON.mail}<span>${SHOP.email}</span></a>`);
+if (SHOP.instagram) links.push(`<a class="ig" href="${SHOP.instagram}" target="_blank" rel="noopener">${ICON.ig}<span>${handle}</span></a>`);
+$("#contact").innerHTML = links.join("");
+const tel = SHOP.phone ? "tel:" + SHOP.phone.replace(/[^0-9+]/g,"") : "", sms = SHOP.phone ? "sms:" + SHOP.phone.replace(/[^0-9+]/g,"") : "";
+$("#mbar").innerHTML = [
+  SHOP.instagram && `<a class="primary" href="${SHOP.instagram}" target="_blank" rel="noopener">${ICON.ig}Instagram <span class="v">${handle}</span></a>`,
+  SHOP.phone && `<a href="${sms}">${ICON.phone}Text <span class="v">${SHOP.phone}</span></a>`,
+  SHOP.email && `<a href="mailto:${SHOP.email}">${ICON.mail}Email <span class="v">${SHOP.email}</span></a>`
+].filter(Boolean).join("");
+$("#footlinks").innerHTML = [
+  SHOP.instagram && `<a href="${SHOP.instagram}" target="_blank" rel="noopener">Instagram ${handle}</a>`,
+  SHOP.email && `<a href="mailto:${SHOP.email}">${SHOP.email}</a>`,
+  SHOP.phone && `<a href="tel:${SHOP.phone.replace(/[^0-9+]/g,"")}">${SHOP.phone}</a>`
+].filter(Boolean).join("");
+
+const ones = CARDS.filter(c => c.serial==="1/1").length, graded = CARDS.filter(c => c.grade).length;
+$("#stats").innerHTML = [[CARDS.length,"cards in stock"],[graded,"graded"],[ones,"one of ones"],[SOLD.length,"cards sold","#sold"]]
+  .map(([n,l,h]) => h ? `<div class="stat"><a href="${h}"><b>${n}</b><span>${l}</span></a></div>` : `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
+
+/* Sold record: every card marked Sold in the spreadsheet, newest first. Shows "Sold" instead of a price. */
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const soldWhen = d => d ? `${MON[+d.slice(5,7)-1]} ${d.slice(0,4)}` : "";
+const d30 = new Date(Date.now()-30*864e5).toISOString().slice(0,10);
+const wholeUSD = n => "$" + Math.round(n).toLocaleString("en-US");
+$("#soldstats").innerHTML = [[SOLD.length,"cards sold",1],
+  ...(SOLDRANGE.max ? [[`${wholeUSD(SOLDRANGE.min)} – ${wholeUSD(SOLDRANGE.max)}`,"sold for, lowest to highest",0,"range"]] : []),[SOLD.filter(c=>c.sold>=d30).length,"sold in the last 30 days"],
+  [SOLD.filter(c=>c.serial==="1/1").length,"one of ones sold"],[SOLD.filter(c=>c.grade).length,"graded cards sold"]]
+  .map(([n,l,big,cls]) => `<div class="soldstat${big?" big":""}${cls?" "+cls:""}"><b>${n}</b><span>${l}</span></div>`).join("");
+function soldMedia(c){
+  const p = c.pid && PHOTOS[c.pid];
+  const badges = `<div class="badges">${c.grade?`<span class="badge">${esc(c.grade)}</span>`:""}${c.serial?`<span class="badge">${esc(c.serial)}</span>`:""}</div>`;
+  if (p) return `<div class="media"><img src="${p[0]}" alt="${esc(c.year+" "+c.player+" "+c.set)}, sold" loading="lazy" width="600" height="800">${badges}<span class="soldtag">SOLD</span></div>`;
+  return `<div class="media empty">${badges}<span class="mark">${esc(c.serial || c.year)}</span><span class="cap">Sold</span></div>`;
+}
+const soldCard = c => `
+    <article class="card sold">
+      ${soldMedia(c)}
+      <div class="body">
+        <div class="meta">${esc((c.year+" "+c.set).trim())}</div>
+        <h3 class="player">${esc(c.player)}</h3>
+        <div class="row"><span class="soldlabel">Sold</span><span class="when">${soldWhen(c.sold)}</span></div>
+      </div>
+    </article>`;
+
+const VIEWS = [
+  {k:"all", label:"All", test:()=>true},
+  {k:"graded", label:"Graded", test:c=>!!c.grade},
+  {k:"one", label:"1/1s", test:c=>c.serial==="1/1"},
+  {k:"raw", label:"Raw", test:c=>!c.grade}
+];
+const sports = ["All", ...["NFL","NBA","WNBA","MLB","NHL","Soccer","Pokémon"].filter(s => CARDS.some(c => c.sport === s) || SOLD.some(c => c.sport === s))];
+function drawControls(){
+  const base = CARDS.filter(c => state.sport==="All" || c.sport===state.sport);
+  const soldBase = SOLD.filter(c => state.sport==="All" || c.sport===state.sport);
+  $("#tabs").innerHTML = VIEWS.map(v => `<button role="tab" data-v="${v.k}" aria-selected="${state.view===v.k}">${v.label}<span class="n">${base.filter(v.test).length}</span></button>`).join("");
+  $("#soldn").textContent = soldBase.length; $("#soldtab").setAttribute("aria-pressed", state.view==="sold");
+  $("#sports").innerHTML = sports.map(s => `<button data-s="${s}" aria-pressed="${state.sport===s}">${s==="All"?"All sports":s}</button>`).join("");
+}
+$("#soldtab").addEventListener("click", () => { state.view = state.view==="sold" ? "all" : "sold"; history.replaceState(null,"",state.view==="sold"?"#sold":location.pathname+location.search); render(); });
+$("#tabs").addEventListener("click", e => { const b=e.target.closest("[data-v]"); if(!b) return; state.view=b.dataset.v; history.replaceState(null,"",state.view==="sold"?"#sold":location.pathname+location.search); render(); });
+$("#sports").addEventListener("click", e => { const b=e.target.closest("[data-s]"); if(!b) return; state.sport=b.dataset.s; render(); });
+$("#q").value = state.q;
+$("#q").addEventListener("input", e => { state.q = e.target.value.toLowerCase(); render(); });
+$("#sort").addEventListener("change", e => { state.sort = e.target.value; render(); });
+
+function media(c){
+  const badges = `<div class="badges">${c.grade?`<span class="badge">${esc(c.grade)}</span>`:""}${c.serial==="1/1"?`<span class="badge one">1/1</span>`:(c.serial?`<span class="badge">${esc(c.serial)}</span>`:"")}</div>`;
+  const p = PHOTOS[c.id];
+  if (p) return `<div class="media"><a class="mlink" href="cards/${slug(c)}.html" aria-label="View ${esc(c.player)} card"><img src="${p[0]}" alt="Front of the ${esc(c.year+" "+c.player+" "+c.set)} card" loading="lazy" width="600" height="800">${badges}</a>${p[1]?`<button class="flip" data-flip="${c.id}" aria-pressed="false">Show back</button>`:""}</div>`;
+  const mark = c.serial==="1/1" ? `<span class="mark one">1/1</span>` : `<span class="mark">${esc(c.serial || c.year)}</span>`;
+  return `<a class="media empty" href="cards/${slug(c)}.html" aria-label="View ${esc(c.player)} card">${c.grade?badges:""}${mark}<span class="cap">Photo coming soon</span></a>`;
+}
+
+function render(){
+  drawControls();
+  const isSold = state.view==="sold";
+  $("#soldintro").hidden = !isSold; $("#sort").hidden = isSold;
+  $("#rnote").textContent = isSold ? "Newest sales first" : "Prices in USD";
+  if (isSold) {
+    const list = SOLD.filter(c => (state.sport==="All" || c.sport===state.sport) &&
+      (!state.q || (c.player+" "+c.set+" "+c.year+" "+c.grade).toLowerCase().includes(state.q)));
+    $("#count").innerHTML = `Showing <b>${list.length}</b> of ${SOLD.length} sold cards`;
+    $("#grid").innerHTML = list.length ? list.map(soldCard).join("") : `<p class="empty-state">No sold cards match those filters.</p>`;
+    return;
+  }
+  const test = VIEWS.find(v=>v.k===state.view).test;
+  let list = CARDS.filter(c =>
+    (state.sport==="All" || c.sport===state.sport) && test(c) &&
+    (!state.q || (c.player+" "+c.set+" "+c.year+" "+c.grade).toLowerCase().includes(state.q)));
+  if (state.sort==="new") list.sort((a,b)=> b.date.localeCompare(a.date));
+  if (state.sort==="high") list.sort((a,b)=> (b.ask??-1)-(a.ask??-1));
+  if (state.sort==="low") list.sort((a,b)=> (a.ask??1e9)-(b.ask??1e9));
+  $("#count").innerHTML = `Showing <b>${list.length}</b> of ${CARDS.length} cards`;
+  $("#grid").innerHTML = list.length ? list.map(c => `
+    <article class="card">
+      ${media(c)}
+      <div class="body">
+        <div class="meta">${esc(c.year+" "+c.set)}</div>
+        <h3 class="player"><a href="cards/${slug(c)}.html">${esc(c.player)}</a></h3>
+        <div class="row">${c.ask ? `<span class="price">${money(c.ask)}</span>` : `<span class="price ask">Message for price</span>`}<span class="id">${c.id}</span></div>
+        <button class="buy" data-copy="${c.id}">I want this card</button>
+        <p class="copied" id="m-${c.id}" aria-live="polite"></p>
+      </div>
+    </article>`).join("") : `<p class="empty-state">No cards match those filters.</p>`;
+}
+
+document.addEventListener("click", async e => {
+  const f = e.target.closest("[data-flip]");
+  if (f) {
+    const back = f.getAttribute("aria-pressed") !== "true", p = PHOTOS[f.dataset.flip], img = f.parentElement.querySelector("img");
+    img.src = p[back ? 1 : 0]; img.alt = img.alt.replace(back ? "Front" : "Back", back ? "Back" : "Front");
+    f.setAttribute("aria-pressed", back); f.textContent = back ? "Show front" : "Show back"; return;
+  }
+  const b = e.target.closest("[data-copy]"); if (!b) return;
+  const c = CARDS.find(x => x.id === b.dataset.copy);
+  openBuy(c);
+});
+
+/* "I want this card" pop-up: ask about the card, or make an offer, then pick Instagram or email.
+   Email opens with the message filled in; Instagram can't pre-fill a DM, so the message is copied for the buyer to paste. */
+const BUY = {};
+function buyMsg(){
+  const c = BUY.c, name = `${c.year} ${c.player} ${c.set.replace(/\s+/g," ")}${c.grade?" "+c.grade:""} (${c.id})`;
+  const amt = Math.round(parseFloat($("#offeramt").value) || 0);
+  if (BUY.mode === "offer") return amt > 0 ? `Hi! I'd like to offer ${money(amt)} for your ${name}. Let me know if that works for you.` : "";
+  return `Hi! Is your ${name} still available?`;
+}
+function syncBuy(){
+  const msg = buyMsg(), c = BUY.c, enc = encodeURIComponent(msg);
+  const subject = encodeURIComponent(`${BUY.mode==="offer"?"Offer on":"Interested in"} ${c.year} ${c.player} (${c.id})`);
+  $("#buy").dataset.msg = msg;
+  const m = $("#buy [data-mail]"); if (m) m.href = `mailto:${SHOP.email}?subject=${subject}&body=${enc}`;
+  const s = $("#buy [data-sms]"); if (s) s.href = `sms:${SHOP.phone.replace(/[^0-9+]/g,"")}?&body=${enc}`;
+  $("#buy .msgpreview").textContent = msg ? `Your message: “${msg}”` : "Type your offer above to see your message.";
+  $("#offerbox").hidden = BUY.mode !== "offer";
+  $("#buy .mode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === BUY.mode));
+  $("#buy .copynote").textContent = ""; $("#buy .copynote").classList.remove("needamt");
+}
+function openBuy(c){
+  BUY.c = c; BUY.mode = "ask";
+  $("#buy").innerHTML = `
+    <div class="buybox2" role="dialog" aria-modal="true" aria-labelledby="buyttl">
+      <button class="x" data-close aria-label="Close">×</button>
+      <h2 id="buyttl">How would you like to reach us?</h2>
+      <p class="sub">${esc(c.year+" "+c.player+" "+c.set)}${c.ask?` · ${money(c.ask)}`:""}</p>
+      <div class="mode"><button type="button" data-mode="ask">Ask about it</button><button type="button" data-mode="offer">Make an offer</button></div>
+      <label class="offer" id="offerbox" hidden>Your offer
+        <span class="amt"><span>$</span><input id="offeramt" type="number" inputmode="numeric" min="1" step="1" placeholder="0"></span>
+        <span class="offerhint">Send your best offer. We reply to every one.</span>
+      </label>
+      <div class="opts">
+        ${SHOP.instagram?`<a class="opt ig" href="https://ig.me/m/${handle.slice(1)}" target="_blank" rel="noopener" data-copymsg>${ICON.ig}<span><b>Instagram DM</b><small>Copies your message so you can paste it in the chat.</small></span></a>`:""}
+        ${SHOP.phone?`<a class="opt" data-sms href="#">${ICON.phone}<span><b>Text ${esc(SHOP.phone)}</b><small>Opens your messages with the note filled in.</small></span></a>`:""}
+        ${SHOP.email?`<a class="opt" data-mail href="#">${ICON.mail}<span><b>Email us</b><small>Opens your email with the note filled in.</small></span></a>`:""}
+      </div>
+      <p class="msgpreview"></p>
+      <p class="copynote" aria-live="polite"></p>
+    </div>`;
+  $("#buy").classList.add("show"); syncBuy();
+  $("#buy .opt").focus();
+}
+function closeBuy(){ $("#buy").classList.remove("show"); }
+$("#buy").addEventListener("input", e => { if (e.target.id === "offeramt") syncBuy(); });
+$("#buy").addEventListener("click", async e => {
+  if (e.target === $("#buy") || e.target.closest("[data-close]")) return closeBuy();
+  const md = e.target.closest("[data-mode]");
+  if (md) { BUY.mode = md.dataset.mode; syncBuy(); if (BUY.mode==="offer") $("#offeramt").focus(); return; }
+  const opt = e.target.closest(".opt");
+  if (opt && !$("#buy").dataset.msg) {
+    e.preventDefault(); $("#offeramt").focus();
+    const n = $("#buy .copynote"); n.textContent = "Enter your offer amount first."; n.classList.add("needamt"); return;
+  }
+  if (e.target.closest("[data-copymsg]")) {
+    try { await navigator.clipboard.writeText($("#buy").dataset.msg); $("#buy .copynote").textContent = "Message copied. Paste it into your Instagram DM."; } catch {}
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeBuy(); });
+render();
+
+/* Single-card view: #card-C015 opens that card on its own page. */
+let listScroll = 0;
+function row(k,v){ return v ? `<div class="spec"><dt>${k}</dt><dd>${v}</dd></div>` : ""; }
+/* Grading-company lookups. PSA links straight to the slab's record; the others open the company's lookup page. */
+function certLinks(c){
+  const co = (c.grade.split(" ")[0] || "").toUpperCase();
+  const site = {BGS:["https://www.beckett.com/grading","Beckett"], SGC:["https://gosgc.com","SGC"], CGC:["https://www.cgccards.com/certlookup/","CGC"]}[co];
+  return String(c.cert).split(",").map(x => x.trim()).filter(Boolean).map(n =>
+    co==="PSA" ? `<span class="cert">${esc(n)} <a href="https://www.psacard.com/cert/${encodeURIComponent(n)}" target="_blank" rel="noopener">Verify on PSA ↗</a></span>`
+    : site ? `<span class="cert">${esc(n)} <a href="${site[0]}" target="_blank" rel="noopener">Look up on ${site[1]} ↗</a></span>`
+    : `<span class="cert">${esc(n)}</span>`).join("");
+}
+function openCard(c){
+  const p = PHOTOS[c.id];
+  const numbering = c.serial==="1/1" ? "1/1 (one of one)" : c.serial ? `Numbered ${esc(c.serial)}` : "Not numbered";
+  const pic = p ? `<div class="dphoto"><img id="dimg" src="${p[0]}" alt="Front of the ${esc(c.year+" "+c.player+" "+c.set)} card"></div>
+      ${p[1] ? `<div class="thumbs">${p.map((src,i)=>`<button data-side="${i}" aria-pressed="${i===0}" aria-label="Show ${i?"back":"front"}"><img src="${src}" alt=""></button>`).join("")}</div>` : ""}`
+    : `<div class="dphoto empty"><span class="mark ${c.serial==="1/1"?"one":""}">${esc(c.serial||c.year)}</span><span class="cap">Photo coming soon</span></div>`;
+  $("#detail").innerHTML = `
+    <a class="back" href="#">← Back to all cards</a>
+    <div class="dgrid">
+      <div>${pic}</div>
+      <div class="dinfo">
+        <p class="dmeta">${esc(c.year+" "+c.set)}</p>
+        <h1>${esc(c.player)}</h1>
+        <div class="dtags">${c.grade?`<span class="badge">${esc(c.grade)}</span>`:`<span class="badge">Raw</span>`}${c.serial==="1/1"?`<span class="badge one">1/1</span>`:(c.serial?`<span class="badge">${esc(c.serial)}</span>`:"")}</div>
+        <p class="dprice">${c.ask ? money(c.ask) : "Message for price"}</p>
+        <dl class="specs">
+          ${row("Grade", esc(c.grade || "Raw (ungraded)"))}
+          ${c.cert ? row("Certification #", certLinks(c)) : ""}
+          ${row("Numbering", numbering)}
+          ${row("Year", esc(c.year))}
+          ${row("Set", esc(c.set))}
+          ${row("Sport", esc(c.sport))}
+          ${row("Card inventory #", c.id)}
+        </dl>
+        <button class="buy big" data-copy="${c.id}">I want this card</button>
+        <p class="copied" aria-live="polite"></p>
+        <p class="dhelp">Tap the button to copy a message about this card, then send it to us on Instagram, by text or by email.</p>
+      </div>
+    </div>`;
+  document.title = `${c.year} ${c.player} ${c.set} | ${SHOP.name}`;
+  document.body.classList.add("viewing");
+  window.scrollTo(0,0);
+}
+function route(){
+  if (location.hash==="#sold") { if (state.view!=="sold") { state.view="sold"; render(); } document.querySelector(".toolbar").scrollIntoView(); return; }
+  const m = location.hash.match(/^#card-(C\d+)$/), c = m && CARDS.find(x => x.id === m[1]);
+  if (c) { location.replace("cards/" + slug(c) + ".html"); return; }
+  else if (document.body.classList.contains("viewing")) {
+    document.body.classList.remove("viewing"); document.title = SHOP.name; window.scrollTo(0, listScroll);
+  }
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-side]"); if (!t) return;
+  const c = CARDS.find(x => location.hash === "#card-"+x.id); if (!c) return;
+  $("#dimg").src = PHOTOS[c.id][+t.dataset.side];
+  document.querySelectorAll(".thumbs [data-side]").forEach(b => b.setAttribute("aria-pressed", b===t));
+});
+route();
+
+/* Text and email links can't open apps from inside some browsers' embedded viewers,
+   so every phone/email link also shows the details with a Copy button. */
+function showContact(kind){
+  const isEmail = kind==="email", val = isEmail ? SHOP.email : SHOP.phone;
+  const gmail = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(SHOP.email);
+  $("#toast").innerHTML = `<button class="x" aria-label="Close">×</button>
+    <b>${isEmail ? "Email us" : "Call or text us"}</b><div class="val">${esc(val)}</div>
+    <p>${isEmail ? "Copy the address into your email app, or open a new message in Gmail." : "Copy the number into a new text message, or tap Call on your phone."}</p>
+    <div class="acts"><button class="go" data-copyval="${esc(val)}">Copy ${isEmail ? "email" : "number"}</button>
+    ${isEmail ? `<a href="${gmail}" target="_blank" rel="noopener">Open in Gmail ↗</a><a href="mailto:${SHOP.email}">Open mail app</a>`
+              : `<a href="sms:${SHOP.phone.replace(/[^0-9+]/g,"")}">Text</a><a href="tel:${SHOP.phone.replace(/[^0-9+]/g,"")}">Call</a>`}</div>`;
+  $("#toast").classList.add("show");
+}
+document.addEventListener("click", async e => {
+  const a = e.target.closest('a[href^="sms:"],a[href^="tel:"],a[href^="mailto:"]');
+  const c = e.target.closest("[data-copyval]");
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copyval); c.textContent = "Copied!"; } catch { c.textContent = "Select and copy it above"; } }
+  if (e.target.closest("#toast .x")) $("#toast").classList.remove("show");
+});
+document.addEventListener("keydown", e => { if (e.key==="Escape") $("#toast").classList.remove("show"); });
+</script>
+</body>
+</html>
