@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://kusportscards.github.io/kusportscards/sitemap.xml
+Sitemap: https://kusportscards.com/sitemap.xml
